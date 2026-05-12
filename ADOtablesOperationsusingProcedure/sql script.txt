@@ -1,0 +1,47 @@
+﻿CREATE TABLE [dbo].[tblemployees](
+	[employee_id] [int] IDENTITY(1,1) primary key,
+	[employee_name] [varchar](100) NULL,
+	[city] [varchar](100) NULL,
+	[email_address] [varchar](100) NULL,
+	[mobile_number] [varchar](20) NULL,
+	[designation] [varchar](100) NULL,
+	[salary] [float] NULL
+	)
+
+select * from tblemployees;
+create procedure sp_employee
+(
+	@type varchar(10),
+	@employee_id int =null,
+	@employee_name varchar(50)=null,
+	@city varchar(40)=null,
+	@email_address varchar(100)=null,
+	@mobile_number varchar(15)=null,
+	@designation varchar(30)=null,
+	@salary float=null
+)
+as
+begin
+	if(@type='Insert')
+		insert into tblemployees(employee_name,city,email_address,mobile_number,designation,salary)
+		values(@employee_name,@city,@email_address,@mobile_number,@designation,@salary);
+	
+	else if(@type='Update')
+		update tblemployees set employee_name=@employee_name, city=@city, email_address=@email_address, mobile_number=@mobile_number,
+		designation= @designation, salary=@salary where employee_id=@employee_id;
+
+	else if(@type='Delete')
+		delete from tblemployees  where employee_id=@employee_id;
+	
+	else if(@type='GetAll')
+		select employee_id,employee_name,city,email_address,mobile_number,designation,salary from tblemployees;
+	
+	else if(@type='GetById')
+		select employee_id,employee_name,city,email_address,mobile_number,designation,salary from tblemployees where employee_id=@employee_id;
+end;
+
+
+exec sp_employee @type='GetAll';
+exec sp_employee @type='Insert', @employee_name='Dinesh',@city='Pune',@email_address='dinesh@gmail.com',@mobile_number='86554756765',
+@designation='Tester',@salary=22000;
+
